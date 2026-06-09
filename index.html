@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Alineación Segura - Periódico Web</title>
+    <style>
+        /* Fondos y Estilos Generales */
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #d5d9e0 0%, #f4f5f7 100%);
+            color: #333;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .newspaper {
+            max-width: 1050px;
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Encabezado Vistoso */
+        .header {
+            background: linear-gradient(90deg, #0b192c, #1a365d, #0b192c);
+            color: #ffffff;
+            text-align: center;
+            padding: 40px 20px 20px 20px;
+            border-bottom: 5px solid #d4af37;
+        }
+
+        .header h1 {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-size: 3.8rem;
+            margin: 0 0 10px 0;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            color: #f8f9fa;
+        }
+
+        .slogan {
+            font-style: italic;
+            color: #d4af37;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .meta-info {
+            display: flex;
+            justify-content: space-around;
+            background-color: rgba(255,255,255,0.1);
+            padding: 10px 0;
+            font-size: 0.9rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 5px;
+        }
+
+        /* Estructura de Columnas */
+        .grid-container {
+            display: grid;
+            grid-template-columns: 2fr 1.2fr;
+            gap: 40px;
+            padding: 40px;
+        }
+
+        /* Títulos de Sección */
+        .section-title {
+            font-family: 'Georgia', serif;
+            font-size: 1.6rem;
+            color: #1a365d;
+            border-bottom: 3px solid #d4af37;
+            padding-bottom: 5px;
+            margin-top: 0;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        p {
+            line-height: 1.7;
+            margin-bottom: 20px;
+            text-align: justify;
+            color: #444;
+        }
+
+        /* Gráfico de la Plática del Mes */
+        .topic-graphic {
+            background: linear-gradient(rgba(26, 54, 93, 0.85), rgba(26, 54, 93, 0.85)), url('https://placehold.co/800x300/1a365d/d4af37?text=FOTO+DE+EQUIPO+TRABAJANDO+SEGURO') center/cover;
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 25px;
+            border-left: 8px solid #d4af37;
+        }
+
+        .topic-graphic h3 {
+            font-size: 2rem;
+            margin: 0 0 10px 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #ffffff;
+        }
+
+        .topic-graphic p {
+            color: #ffffff !important;
+            text-align: center;
+            margin: 0;
+            font-size: 1.1rem;
+        }
+
+        /* Recuadro de Ejemplo Temático */
+        .theme-box {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-left: 5px solid #d4af37;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 6px;
+        }
+
+        .theme-box ul {
+            margin-top: 10px;
+            padding-left: 20px;
+        }
+
+        .theme-box li {
+            margin-bottom: 10px;
+            color: #1a365d;
+        }
+
+        /* Jugador Franquicia (MVP) */
+        .mvp-section {
+            background: linear-gradient(135deg, #ffffff 0%, #f0f4f8 100%);
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-top: 5px solid #d4af37;
+        }
+
+        .mvp-content {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .photo-wrapper {
+            position: relative;
+        }
+
+        .photo-wrapper img {
+            width: 160px;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid #d4af37;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            background-color: #e2e8f0; 
+        }
+
+        .mvp-badge {
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #1a365d;
+            color: #d4af37;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            border: 2px solid #d4af37;
+        }
+
+        .mvp-text h3 {
+            margin: 0 0 5px 0;
+            font-family: 'Georgia', serif;
+            color: #1a365d;
+            font-size: 1.8rem;
+        }
+
+        .mvp-text h4 {
+            margin: 0 0 15px 0;
+            color: #666;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        /* EQUIPO CAMPEÓN */
+        .team-section {
+            background-color: #1a365d;
+            border-radius: 8px;
+            padding: 25px;
+            margin-top: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .team-section::before {
+            content: '🏆';
+            position: absolute;
+            right: -20px;
+            top: -20px;
+            font-size: 10rem;
+            opacity: 0.1;
+        }
+
+        .team-section h3 {
+            color: #d4af37;
+            margin-top: 0;
+            font-family: 'Georgia', serif;
+            font-size: 1.5rem;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            padding-bottom: 10px;
+        }
+
+        .team-section p {
+            color: #ffffff !important;
+            margin-bottom: 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .team-img-placeholder {
+            width: 100%;
+            height: 180px;
+            background-color: rgba(255,255,255,0.05);
+            border: 2px dashed rgba(255,255,255,0.2);
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+
+        /* Columna Derecha (VAR y Vestidores) */
+        .side-column {
+            background-color: #f8fafc;
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .var-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 0 0 30px 0;
+        }
+
+        .var-list li {
+            background-color: white;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            border-left: 4px solid #48bb78; 
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .var-list li.foul {
+            border-left-color: #ecc94b; 
+        }
+
+        /* Tarjetas QR */
+        .qr-card {
+            background: linear-gradient(180deg, #1a365d 0%, #0b192c 100%);
+            padding: 25px;
+            text-align: center;
+            margin-bottom: 25px;
+            border-radius: 8px;
+            border-bottom: 4px solid #d4af37;
+        }
+
+        .qr-card h4 {
+            margin: 0 0 10px 0;
+            color: #d4af37;
+            font-family: 'Georgia', serif;
+            font-size: 1.3rem;
+        }
+
+        .qr-card p {
+            color: #e2e8f0 !important; 
+        }
+
+        .qr-image-wrapper {
+            background-color: white;
+            padding: 10px;
+            border-radius: 8px;
+            display: inline-block;
+            margin: 15px 0;
+        }
+
+        .qr-image-wrapper img {
+            width: 130px;
+            height: 130px;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="newspaper">
+        
+        <!-- ENCABEZADO VISTOSO -->
+        <div class="header">
+            <h1>La Alineación Segura</h1>
+            <div class="slogan">"El verdadero trofeo es un turno sin incidentes."</div>
+            <div class="meta-info">
+                <span>📍 Planta: BEERACRUZ (CCV)</span>
+                <span>📅 Edición: Julio 2026</span>
+                <span>📖 Volumen: 02</span>
+            </div>
+        </div>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <div class="grid-container">
+            
+            <!-- Columna Izquierda (Principal) -->
+            <div class="main-column">
+                
+                <h2 class="section-title">📋 La Táctica del Mes</h2>
+                
+                <!-- GRÁFICO DEL TEMA -->
+                <div class="topic-graphic">
+                    <h3>La Camiseta Bien Puesta</h3>
+                    <p>La Cultura de Seguridad no es una regla, es nuestra forma de jugar.</p>
+                </div>
+
+                <p>En nuestra cancha de <strong>BEERACRUZ</strong>, sabemos que las mejores herramientas y procedimientos no sirven de nada si no jugamos en equipo. Una verdadera Cultura de Seguridad significa que cuidarnos mutuamente es un instinto, no una obligación. Desde el recorrido de pre-arranque hasta el pitazo final del turno, cada decisión que tomamos afecta el marcador de todos.</p>
+
+                <!-- RECUADRO VISUAL -->
+                <div class="theme-box">
+                    <strong style="color: #1a365d; font-size: 1.1rem; text-transform: uppercase;">Las 3 Reglas de Nuestro Vestidor:</strong>
+                    <ul>
+                        <li>👀 <strong>Observa y Reporta:</strong> Si ves una condición insegura, levanta la mano. Un pase a tiempo previene lesiones severas.</li>
+                        <li>🤝 <strong>Cubre a tu Compañero:</strong> Si ves a alguien cometiendo un acto inseguro, acércate con respeto. El mejor equipo se corrige y aprende junto.</li>
+                        <li>🏆 <strong>Celebra lo Bueno:</strong> Reconocer una buena práctica es tan importante como señalar un riesgo. ¡Aplaude las jugadas seguras!</li>
+                    </ul>
+                </div>
+
+                <p><strong>Ejemplo en la cancha:</strong> Imagina que un compañero nuevo está a punto de intervenir un equipo sin sus guantes anticorte. La cultura de seguridad no es voltear hacia otro lado esperando que el supervisor lo regañe; la cultura es acercarte, ofrecerle un par de guantes y explicarle por qué en nuestro equipo cuidamos siempre nuestras manos. ¡Así es como se construye un equipo invencible!</p>
+
+                <!-- MVP DEL MES -->
+                <h2 class="section-title" style="margin-top: 40px;">🥇 El Jugador Franquicia</h2>
+                <div class="mvp-section">
+                    <div class="mvp-content">
+                        <div class="photo-wrapper">
+                            <img src="https://placehold.co/200x200/e2e8f0/e2e8f0" alt="Foto del Trabajador">
+                            <div class="mvp-badge">MVP</div>
+                        </div>
+                        <div class="mvp-text">
+                            <h3>Fernando</h3>
+                            <h4>Línea de Envasado</h4>
+                            <p><strong>¿Por qué es nuestro Titular Indiscutible?</strong><br>
+                            Por su excelente actitud de liderazgo positivo. Este mes, Fernando no solo cumplió con sus inspecciones, sino que guió activamente a los nuevos ingresos en las mejores prácticas de nuestra cultura de prevención, demostrando ser un verdadero capitán que fomenta un ambiente de confianza y seguridad mutua.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EQUIPO CAMPEÓN -->
+                <div class="team-section">
+                    <h3>🏆 El Equipo Campeón de la Jornada</h3>
+                    <div class="team-img-placeholder"></div>
+                    <p>
+                        <strong>Cadena de Suministros:</strong> Reconocimiento especial a todo el equipo por su excelente logística, coordinación y apoyo mutuo durante las fases críticas de arranque. Demostraron que una verdadera cultura de seguridad se vive cuidándose las espaldas en cada entrega y recorrido. ¡Felicidades, campeones!
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Columna Derecha (Secundaria) -->
+            <div class="side-column">
+                
+                <h2 class="section-title">🔍 VAR de Prevención</h2>
+                <ul class="var-list">
+                    <li>
+                        <strong>✅ La Jugada Revisada:</strong><br>
+                        Se implementaron las "Charlas de Vestidor" de 5 minutos al inicio del turno, donde el equipo comparte aprendizajes del día anterior. ¡Excelente iniciativa!
+                    </li>
+                    <li class="foul">
+                        <strong>🟨 Tarjeta Amarilla:</strong><br>
+                        Ignorar una condición insegura pensando "alguien más lo va a reportar". En nuestra cancha, la seguridad es responsabilidad de todos los titulares.
+                    </li>
+                </ul>
+
+                <h2 class="section-title" style="margin-top: 40px;">📱 Zona de Vestidores</h2>
+                
+                <!-- Buzón QR -->
+                <div class="qr-card">
+                    <h4>💡 Levanta la Mano</h4>
+                    <p>¿Tienes una idea para fortalecer nuestra cultura preventiva? Escanea y manda tu reporte.</p>
+                    <div class="qr-image-wrapper">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://forms.google.com" alt="QR Buzón">
+                    </div>
+                </div>
+
+                <!-- Examen QR -->
+                <div class="qr-card">
+                    <h4>🧠 El Reto de la Jornada</h4>
+                    <p>Demuestra qué tanto dominas las reglas de nuestra Cultura de Seguridad y gana el Pin de Oro.</p>
+                    <div class="qr-image-wrapper">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://forms.google.com" alt="QR Examen">
+                    </div>
+                    <p style="margin-bottom: 0; color: #d4af37 !important; font-size: 0.9rem;">
+                        <em>🎖️ ¡Felicidades a los ganadores!</em>
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
